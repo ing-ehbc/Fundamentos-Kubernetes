@@ -1,0 +1,39 @@
+# ☕ Configuración personalizada de KubeCafé Express para @ing-ehbc
+participant:
+  ownerGithub: "ing-ehbc"
+  ownerName: "Harley Cuervo"
+  ownerRole: "Cloud Engineer"
+  ownerRank: "⛵ Marinero"
+  ownerXp: 40
+  ownerMotivation: "Mejorar mis habilidades en conocimientos de kubernetes"
+  completedWeeks: "semana-00"
+  cafeName: "KubeCafé by ing-ehbc"
+  city: "Medellín"
+  signatureDrink: "Tinto Especial"
+
+barista:
+  replicaCount: 1
+  # Descomenta si usas Harbor Registry (Misión 3 en iximiuz Labs / multi-nodo):
+  image:
+    repository: "harbor.local:30002/kubecafe/kubecafe-barista"
+
+# Descomenta caja y mostrador si usas Harbor Registry (Misión 3):
+caja:
+  image:
+    repository: "harbor.local:30002/kubecafe/kubecafe-caja"
+mostrador:
+  image:
+    repository: "harbor.local:30002/kubecafe/kubecafe-mostrador"
+
+networkPolicy:
+  enabled: true
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+# Bonus Producción (+100 XP) — Observabilidad con Prometheus + Grafana:
+# monitoring:
+#  serviceMonitor:
+#    enabled: true
+#    interval: "15s"
